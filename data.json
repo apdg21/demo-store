@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "source": "Boho Blanket · Omnisend Analytics",
+    "version": "1.0",
+    "updated": "2026-03-23"
+  },
+  "monthly": [
+    { "month": "Jan '25", "omni": 13818.02, "camp": 8137.56, "auto": 5680.46, "store": 34117.21, "emailSubs": 12301, "newNet": 341, "unsub": 698 },
+    { "month": "Feb '25", "omni": 26092.03, "camp": 14664.36, "auto": 11427.67, "store": 78444.30, "emailSubs": 14454, "newNet": 2153, "unsub": 1095 },
+    { "month": "Mar '25", "omni": 16976.24, "camp": 9150.71, "auto": 7825.53, "store": 45458.74, "emailSubs": 15707, "newNet": 1253, "unsub": 732 },
+    { "month": "Apr '25", "omni": 14042.72, "camp": 7786.31, "auto": 6256.41, "store": 34741.49, "emailSubs": 16355, "newNet": 611, "unsub": 733 },
+    { "month": "May '25", "omni": 10535.75, "camp": 6025.63, "auto": 4510.12, "store": 26996.76, "emailSubs": 16785, "newNet": 430, "unsub": 511 },
+    { "month": "Jun '25", "omni": 12705.31, "camp": 6874.95, "auto": 5830.36, "store": 35259.70, "emailSubs": 17695, "newNet": 910, "unsub": 400 },
+    { "month": "Jul '25", "omni": 14440.95, "camp": 6990.24, "auto": 7450.71, "store": 47488.58, "emailSubs": 19331, "newNet": 1636, "unsub": 515 },
+    { "month": "Aug '25", "omni": 15110.00, "camp": 5751.49, "auto": 9358.51, "store": 60405.98, "emailSubs": 21706, "newNet": 2375, "unsub": 572 },
+    { "month": "Sep '25", "omni": 21068.92, "camp": 7859.15, "auto": 13209.77, "store": 84653.82, "emailSubs": 25244, "newNet": 3538, "unsub": 683 },
+    { "month": "Oct '25", "omni": 19440.20, "camp": 7560.68, "auto": 11879.52, "store": 70098.19, "emailSubs": 27685, "newNet": 2441, "unsub": 678 },
+    { "month": "Nov '25", "omni": 14218.65, "camp": 6798.14, "auto": 7420.51, "store": 42011.62, "emailSubs": 28714, "newNet": 1029, "unsub": 801 },
+    { "month": "Dec '25", "omni": 9791.83, "camp": 5170.66, "auto": 4621.17, "store": 31852.92, "emailSubs": 29499, "newNet": 785, "unsub": 617 },
+    { "month": "Jan '26", "omni": 15412.07, "camp": 7457.12, "auto": 7954.95, "store": 56014.00, "emailSubs": 31482, "newNet": 1983, "unsub": 715 },
+    { "month": "Feb '26", "omni": 14073.31, "camp": 6133.66, "auto": 7939.65, "store": 50885.36, "emailSubs": 33089, "newNet": 1607, "unsub": 735 },
+    {"month":  "Mar '26","omni":  8461.5,  "camp":3850.63,"auto":4610.87,"store":28661.15,"emailSubs":33600,"newNet":544,"unsub":713 }
+  ],
+  "campaigns": [
+        {"id":1,"date":"2026-03-22","time":"12:00","name":"Sunday Morning Coffee — The Spring Edit Follow-up","channel":"Email","sent":9893,"openPct":74.4,"openN":7364,"clickPct":1.5,"clickN":150,"rev":208.22,"orders":11,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":2,"date":"2026-03-21","time":"14:00","name":"MAR_NAT_QUILT_DAY_2026","channel":"SMS","sent":6752,"openPct":null,"openN":null,"clickPct":40.9,"clickN":2763,"rev":236.75,"orders":12,"segment":"Engaged SMS Subscribers"},
+    {"id":3,"date":"2026-03-21","time":"08:00","name":"National Quilting Day — The Spring Edit Launch","channel":"Email","sent":9882,"openPct":74.3,"openN":7352,"clickPct":2.4,"clickN":242,"rev":299.25,"orders":14,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":4,"date":"2026-03-20","time":"09:00","name":"National Quilting Day Teaser","channel":"Email","sent":10291,"openPct":73.8,"openN":7604,"clickPct":1.3,"clickN":141,"rev":193.32,"orders":8,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":5,"date":"2026-03-17","time":"09:00","name":"The Lucky Green Edit [St. Patrick’s Day","channel":"Email","sent":10266,"openPct":74.4,"openN":7645,"clickPct":1.9,"clickN":197,"rev":265.39,"orders":19,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":6,"date":"2026-03-15","time":"12:00","name":"March Maker Tiered Event [FINAL CALL] Less Engaged","channel":"Email","sent":9914,"openPct":9.1,"openN":908,"clickPct":0.73,"clickN":73,"rev":133.37,"orders":5,"segment":"All Email Subscribers"},
+    {"id":7,"date":"2026-03-15","time":"12:00","name":"March Maker Tiered Event [FINAL CALL]","channel":"Email","sent":9527,"openPct":76.8,"openN":7326,"clickPct":2.2,"clickN":210,"rev":226.45,"orders":13,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":8,"date":"2026-03-13","time":"10:00","name":"March Maker Tiered Event - Less Engaged","channel":"Email","sent":11308,"openPct":16.2,"openN":1842,"clickPct":1.7,"clickN":195,"rev":221.69,"orders":8,"segment":"All Email Subscribers"},
+    {"id":9,"date":"2026-03-13","time":"08:00","name":"March Maker Tiered Event","channel":"Email","sent":8050,"openPct":80.3,"openN":6472,"clickPct":3.1,"clickN":251,"rev":273.61,"orders":17,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":10,"date":"2026-03-11","time":"10:00","name":"The \"No-Fuss\" Quilt Fringe (Rag Edge)","channel":"Email","sent":8104,"openPct":81.7,"openN":6627,"clickPct":2.9,"clickN":237,"rev":236.01,"orders":19,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":11,"date":"2026-03-09","time":"10:00","name":"International Women’s Day [FINAL CALL]","channel":"Email","sent":8135,"openPct":79.8,"openN":6499,"clickPct":3.3,"clickN":269,"rev":103.82,"orders":7,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":12,"date":"2026-03-07","time":"08:00","name":"International Women’s Day Celebration","channel":"Email","sent":8203,"openPct":79.2,"openN":6501,"clickPct":3.1,"clickN":260,"rev":344.88,"orders":20,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":13,"date":"2026-03-05","time":"09:00","name":"Spring Palette Reveal","channel":"Email","sent":8360,"openPct":80.4,"openN":6724,"clickPct":2.3,"clickN":198,"rev":370.1,"orders":21,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id":14,"date":"2026-03-03","time":"08:00","name":"National Craft Month Kickoff","channel":"Email","sent":8448,"openPct":79.6,"openN":6726,"clickPct":3,"clickN":261,"rev":288.63,"orders":12,"segment":"Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id": 15,"date": "2026-03-22","time": "12: 00","name": "Sunday Morning Coffee — The Spring Edit Follow-up","channel": "Email","sent": 9893,"openPct": 75.8,"openN": 7500,"clickPct": 1.5,"clickN": 151,"rev": 208.22,"orders": 11,"segment": "Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"},
+    {"id": 16,"date": "2026-03-24","time": "08: 00","name": "National Quilting Day — Post-Event Gratitude","channel": "Email","sent": 9677,"openPct": 71.8,"openN": 6955,"clickPct": 0.24,"clickN": 24,"rev": 62.65,"orders": 4,"segment": "Active & Engaged, Active in the last 7 Days, Can't Lose, Champions, Engaged Recent Campaigns, High Potential, Loyalists, New Subscribers, VIP"}
+  ]
+}

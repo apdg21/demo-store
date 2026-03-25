@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Store · Email Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --cream: #f7f2ea;
+      --warm-white: #fdfaf5;
+      --sand: #e8ddd0;
+      --clay: #c07a5b;
+      --terracotta: #b85c38;
+      --espresso: #2c1e14;
+      --bark: #5c3d28;
+      --moss: #3d5e40;
+      --sage: #7a9e7e;
+      --gold: #c9973a;
+      --text-primary: #1e1510;
+      --text-secondary: #7a6555;
+      --text-muted: #a8937f;
+      --border: rgba(180,145,115,0.2);
+      --card-bg: rgba(255,252,247,0.9);
+      --shadow: 0 2px 20px rgba(44,30,20,0.06);
+      --shadow-hover: 0 8px 32px rgba(44,30,20,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(192,122,91,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(61,94,64,0.06) 0%, transparent 60%);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, var(--espresso) 0%, var(--bark) 100%);
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(192,122,91,0.15);
+      pointer-events: none;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30%;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(61,94,64,0.1);
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .brand-block {}
+    .brand-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(232,221,208,0.55);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      color: var(--warm-white);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .brand-name span {
+      color: var(--clay);
+    }
+    .header-badge {
+      background: rgba(255,252,247,0.08);
+      border: 1px solid rgba(232,221,208,0.2);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.72rem;
+      color: rgba(232,221,208,0.75);
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 0.25rem;
+    }
+    .insight-banner {
+      background: rgba(255,252,247,0.07);
+      border: 1px solid rgba(192,122,91,0.3);
+      border-left: 3px solid var(--clay);
+      border-radius: 12px;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.8rem;
+      color: rgba(232,221,208,0.85);
+      line-height: 1.55;
+    }
+    .insight-banner strong { color: var(--warm-white); font-weight: 600; }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; } }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.25rem 1.2rem 1.1rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .kpi-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clay), var(--gold));
+      border-radius: 20px 20px 0 0;
+      opacity: 0.7;
+    }
+    .kpi-card:nth-child(2)::before { background: linear-gradient(90deg, var(--moss), var(--sage)); }
+    .kpi-card:nth-child(3)::before { background: linear-gradient(90deg, var(--gold), var(--clay)); }
+    .kpi-card:nth-child(4)::before { background: linear-gradient(90deg, var(--sage), var(--moss)); }
+
+    .kpi-icon {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .kpi-label {
+      font-size: 0.65rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .kpi-value {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .kpi-trend {
+      font-size: 0.72rem;
+      margin-top: 0.4rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trend-up { color: var(--moss); }
+    .trend-down { color: var(--terracotta); }
+    .trend-neutral { color: var(--text-muted); }
+
+    /* ── CHARTS ── */
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      padding-left: 0.1rem;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 760px) { .charts-row { grid-template-columns: 1fr; } }
+
+    .chart-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .chart-card-full {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .chart-heading {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+    .chart-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+    canvas { max-height: 230px; width: 100% !important; }
+
+    /* ── TABLE SECTION ── */
+    .table-section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .table-section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .table-section-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+
+    thead th {
+      background: #f2ebe1;
+      padding: 1rem 1rem;
+      font-size: 0.63rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--bark);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    tbody tr {
+      transition: background 0.15s;
+    }
+    tbody tr:hover td { background: #fdf5ec; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(180,145,115,0.1);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    /* Sticky first column */
+    thead th:first-child,
+    tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: inherit;
+    }
+    thead th:first-child {
+      background: #f2ebe1;
+      z-index: 10;
+      box-shadow: 2px 0 8px -3px rgba(44,30,20,0.08);
+    }
+    tbody td:first-child {
+      background: var(--card-bg);
+      box-shadow: 2px 0 8px -3px rgba(44,30,20,0.05);
+      font-weight: 600;
+      color: var(--bark);
+    }
+    tbody tr:hover td:first-child { background: #fdf5ec; }
+
+    /* Numeric cells */
+    td.num { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+    td.rev { font-variant-numeric: tabular-nums; font-weight: 500; }
+    td.unsub { font-variant-numeric: tabular-nums; color: #a33820; font-weight: 500; }
+    td.net-pos { font-variant-numeric: tabular-nums; color: var(--moss); font-weight: 600; }
+    td.net-neg { font-variant-numeric: tabular-nums; color: var(--terracotta); font-weight: 600; }
+
+    /* Status badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.22rem 0.65rem;
+      border-radius: 100px;
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .badge-healthy  { background: #d6ede0; color: #1a5c38; }
+    .badge-stable   { background: #fceedd; color: #9b5e1a; }
+    .badge-declining{ background: #fde0d5; color: #a33820; }
+    .badge-death    { background: #f8d0ca; color: #9a2e1e; }
+    .badge-revival  { background: #c8e6d1; color: #15603d; border: 1px solid rgba(21,96,61,0.2); }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .footer strong { color: var(--text-secondary); }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .kpi-card  { animation: fadeUp 0.4s ease both; }
+    .kpi-card:nth-child(1) { animation-delay: 0.05s; }
+    .kpi-card:nth-child(2) { animation-delay: 0.10s; }
+    .kpi-card:nth-child(3) { animation-delay: 0.15s; }
+    .kpi-card:nth-child(4) { animation-delay: 0.20s; }
+    .chart-card, .chart-card-full { animation: fadeUp 0.45s 0.25s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="brand-eyebrow">Email Performance Report</div>
+        <h1 class="brand-name">🧵 Demo Store <span>·</span> Email Health</h1>
+      </div>
+      <div class="header-badge">Omnisend · Jan 2025 – Feb 2026</div>
+    </div>
+    <div class="insight-banner" id="insightBanner">
+      <strong>Subscriber momentum is everything.</strong> Without steady new subscribers, the list slowly decays. Oct–Dec saw a slowdown — Jan–Feb 2026 signals a strong revival.
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid" id="kpiContainer"></div>
+
+  <!-- CHARTS ROW -->
+  <div class="section-label">Performance Overview</div>
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-heading">New Subscribers vs Engaged List</div>
+      <div class="chart-sub">30-day active subscriber window</div>
+      <canvas id="subscriberTrendChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-heading">Campaigns vs Automation Revenue</div>
+      <div class="chart-sub">Omnisend channel breakdown (€)</div>
+      <canvas id="revenueTypeChart"></canvas>
+    </div>
+  </div>
+
+  <!-- CORRELATION CHART -->
+  <div class="chart-card-full">
+    <div class="chart-heading">Subscriber Growth vs Omnisend Revenue</div>
+    <div class="chart-sub">Correlation between new subscriber inflow and email revenue (€)</div>
+    <canvas id="correlationChart"></canvas>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-section-header">
+    <div class="table-section-title">Monthly Performance</div>
+    <div class="table-section-sub">Omnisend & Subscriber Health · Scroll to see all columns</div>
+  </div>
+  <div class="table-wrapper">
+    <div class="table-scroll">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Subscribed</th>
+            <th>Unsubscribed</th>
+            <th>Net Change</th>
+            <th>Engaged List*</th>
+            <th>Campaigns (€)</th>
+            <th>Automation (€)</th>
+            <th>Omnisend (€)</th>
+            <th>Store Rev (€)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    * <strong>Engaged List</strong> = active subscribers (30-day activity proxy modelled from Omnisend engagement & new subscriber momentum).<br>
+    Data source: Demo Store Omnisend report Jan 2025 – Feb 2026. Revival months indicate strong new subscriber acquisition.<br>
+    <strong>Tip:</strong> Scroll the table horizontally — the Month column stays fixed for easy reference.
+  </div>
+</main>
+
+<script>
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.color = '#7a6555';
+  Chart.defaults.plugins.legend.labels.boxWidth = 10;
+  Chart.defaults.plugins.legend.labels.padding = 16;
+  Chart.defaults.plugins.legend.labels.font = { size: 11 };
+
+  const palette = { clay:'#c07a5b', terracotta:'#b85c38', moss:'#3d5e40', sage:'#7a9e7e', gold:'#c9973a', sand:'#d4b896' };
+  const computeEngaged = (email, newNet) => Math.min(email, Math.max(750, Math.floor(email * 0.32 + newNet * 1.4)));
+  const fmt = n => `€${n.toLocaleString('en-EU', { minimumFractionDigits:2, maximumFractionDigits:2 })}`;
+
+  const getStatus = (item, idx) => {
+    const n = item.newNet;
+    if (item.month === "Feb '26") return { text:'✦ Revival', cls:'badge-revival' };
+    if (n > 1500 && item.omni > 18000) return { text:'● Healthy', cls:'badge-healthy' };
+    if (n > 900  && item.omni > 14000) return { text:'● Healthy', cls:'badge-healthy' };
+    if (n > 500  && item.omni > 10000) return { text:'◑ Stable',  cls:'badge-stable' };
+    if (n < 450  && item.omni < 12000 && idx > 2) return { text:'▼ Declining', cls:'badge-declining' };
+    if (n < 350  && item.omni < 10000) return { text:'✕ Critical', cls:'badge-death' };
+    return { text:'◑ Moderate', cls:'badge-stable' };
+  };
+
+  function renderAll(monthlyRaw) {
+    const enriched = monthlyRaw.map(m => ({ ...m, engaged: computeEngaged(m.emailSubs, m.newNet) }));
+    const latest   = enriched[enriched.length - 1];
+    const prev     = enriched[enriched.length - 2];
+    const omniChange = ((latest.omni - prev.omni) / prev.omni * 100).toFixed(1);
+    const avgNew3    = enriched.slice(-3).reduce((s,i) => s + i.newNet, 0) / 3;
+    const autoPct    = (latest.auto / latest.omni * 100).toFixed(0);
+    const months     = enriched.map(d => d.month);
+
+    // KPIs
+    const kpis = [
+      { icon:'📬', label:'Latest Omnisend', value:`€${latest.omni.toLocaleString('en-EU',{minimumFractionDigits:2,maximumFractionDigits:2})}`, trend:`${omniChange>=0?'▲':'▼'} ${Math.abs(omniChange)}% MoM`, trendClass: omniChange>=0?'trend-up':'trend-down' },
+      { icon:'🆕', label:'New Subscribers', value:latest.newNet.toLocaleString(), trend:`Avg last 3 mo: ${Math.round(avgNew3)}`, trendClass:'trend-neutral' },
+      { icon:'👥', label:'Engaged List',    value:latest.engaged.toLocaleString(), trend:'Target: 6,000+', trendClass: latest.engaged>=6000?'trend-up':'trend-neutral' },
+      { icon:'⚙️', label:'Automation Share', value:`${autoPct}%`, trend:'of Omnisend revenue', trendClass:'trend-neutral' }
+    ];
+    document.getElementById('kpiContainer').innerHTML = kpis.map(k=>`
+      <div class="kpi-card">
+        <span class="kpi-icon">${k.icon}</span>
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-value">${k.value}</div>
+        <div class="kpi-trend ${k.trendClass}">${k.trend}</div>
+      </div>`).join('');
+
+    // Chart 1
+    new Chart(document.getElementById('subscriberTrendChart'), {
+      type:'line', data:{ labels:months, datasets:[
+        { label:'New Subscribers', data:enriched.map(d=>d.newNet), borderColor:palette.moss, backgroundColor:'rgba(61,94,64,0.06)', tension:0.35, fill:true, pointRadius:3, pointBackgroundColor:palette.moss, pointBorderColor:'#fff', pointBorderWidth:1.5 },
+        { label:'Engaged List (30d)', data:enriched.map(d=>d.engaged), borderColor:palette.clay, backgroundColor:'rgba(192,122,91,0.06)', tension:0.35, fill:true, pointRadius:3, pointBackgroundColor:palette.clay, pointBorderColor:'#fff', pointBorderWidth:1.5 }
+      ]}, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{position:'top'}, tooltip:{mode:'index',intersect:false} }, scales:{ x:{grid:{color:'rgba(180,145,115,0.1)'},ticks:{maxRotation:45}}, y:{grid:{color:'rgba(180,145,115,0.1)'}} } }
+    });
+
+    // Chart 2
+    new Chart(document.getElementById('revenueTypeChart'), {
+      type:'bar', data:{ labels:months, datasets:[
+        { label:'Campaigns', data:enriched.map(d=>d.camp), backgroundColor:palette.sand, borderRadius:4, borderSkipped:false },
+        { label:'Automation', data:enriched.map(d=>d.auto), backgroundColor:palette.sage, borderRadius:4, borderSkipped:false }
+      ]}, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{position:'top'}, tooltip:{callbacks:{label:ctx=>`€ ${ctx.raw.toFixed(2)}`}} }, scales:{ x:{stacked:false,grid:{display:false},ticks:{maxRotation:45}}, y:{grid:{color:'rgba(180,145,115,0.1)'},ticks:{callback:v=>`€${(v/1000).toFixed(0)}k`}} } }
+    });
+
+    // Chart 3
+    new Chart(document.getElementById('correlationChart'), {
+      type:'line', data:{ labels:months, datasets:[
+        { label:'New Subscribers', data:enriched.map(d=>d.newNet), borderColor:'#5c3d28', yAxisID:'y', tension:0.3, pointRadius:3, pointBackgroundColor:'#5c3d28', pointBorderColor:'#fff', pointBorderWidth:1.5, backgroundColor:'rgba(92,61,40,0.05)', fill:true },
+        { label:'Omnisend Revenue (€)', data:enriched.map(d=>d.omni), borderColor:palette.terracotta, yAxisID:'y1', tension:0.3, borderDash:[5,4], pointRadius:3, pointBackgroundColor:palette.terracotta, pointBorderColor:'#fff', pointBorderWidth:1.5, fill:false }
+      ]}, options:{ responsive:true, maintainAspectRatio:true, interaction:{mode:'index',intersect:false}, plugins:{legend:{position:'top'}}, scales:{ x:{grid:{color:'rgba(180,145,115,0.1)'},ticks:{maxRotation:45}}, y:{grid:{color:'rgba(180,145,115,0.1)'},title:{display:true,text:'New Subs',font:{size:11}}}, y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'Revenue (€)',font:{size:11}},ticks:{callback:v=>`€${(v/1000).toFixed(0)}k`}} } }
+    });
+
+    // Table
+    document.getElementById('tableBody').innerHTML = enriched.map((item, idx) => {
+      const s = getStatus(item, idx);
+      const subGain = item.unsub + item.newNet;
+      const net = item.newNet;
+      const netClass = net >= 0 ? 'net-pos' : 'net-neg';
+      const netStr = (net >= 0 ? '+' : '') + net.toLocaleString();
+      return `<tr>
+        <td>${item.month}</td>
+        <td class="num">+${subGain.toLocaleString()}</td>
+        <td class="unsub">−${item.unsub.toLocaleString()}</td>
+        <td class="${netClass}">${netStr}</td>
+        <td class="num">${item.engaged.toLocaleString()}</td>
+        <td class="rev">${fmt(item.camp)}</td>
+        <td class="rev">${fmt(item.auto)}</td>
+        <td class="rev"><strong>${fmt(item.omni)}</strong></td>
+        <td class="rev">${fmt(item.store)}</td>
+        <td><span class="badge ${s.cls}">${s.text}</span></td>
+      </tr>`;
+    }).join('');
+
+    // also save monthly to localStorage for homepage
+    try { localStorage.setItem('boho_monthly_v1', JSON.stringify(monthlyRaw)); } catch(e) {}
+  }
+
+  // ── LOAD: try data.json first, fall back to localStorage ──
+  fetch('data.json')
+    .then(r => r.json())
+    .then(d => renderAll(d.monthly))
+    .catch(() => {
+      try {
+        const saved = localStorage.getItem('boho_monthly_v1');
+        if (saved) renderAll(JSON.parse(saved));
+        else renderAll([]); // empty fallback
+      } catch(e) { renderAll([]); }
+    });
+</script>
+
+<!-- ── FLOATING HOME BUTTON ── -->
+<style>
+  .home-fab {
+    position: fixed;
+    top: 1.75rem;
+    right: 1.75rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .home-fab-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2c1e14, #5c3d28);
+    box-shadow: 0 4px 18px rgba(44,30,20,0.35), 0 1px 4px rgba(44,30,20,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: transform 0.22s, box-shadow 0.22s, background 0.22s;
+    border: 1.5px solid rgba(232,221,208,0.15);
+  }
+  .home-fab:hover .home-fab-btn {
+    transform: translateY(-3px) scale(1.07);
+    box-shadow: 0 8px 28px rgba(44,30,20,0.4), 0 2px 6px rgba(44,30,20,0.2);
+    background: linear-gradient(135deg, #3e2718, #7a5236);
+  }
+  .home-fab-label {
+    font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #5c3d28;
+    background: rgba(255,252,247,0.92);
+    padding: 0.18rem 0.55rem;
+    border-radius: 100px;
+    border: 1px solid rgba(180,145,115,0.25);
+    box-shadow: 0 2px 8px rgba(44,30,20,0.08);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .home-fab:hover .home-fab-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+<a class="home-fab" href="/index.html" title="Back to Home">
+  <div class="home-fab-btn">🏚️</div>
+  <span class="home-fab-label">Home</span>
+</a>
+</body>
+</html>
